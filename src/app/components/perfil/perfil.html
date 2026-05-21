@@ -1,0 +1,13 @@
+<h1>Perfil</h1>
+
+<div *ngIf="usuario; else cargando">
+
+  <p><strong>Email:</strong> {{ usuario?.email }}</p>
+
+  <p><strong>UID:</strong> {{ usuario?.uid }}</p>
+
+</div>
+
+<ng-template #cargando>
+  <p>Cargando perfil...</p>
+</ng-template>

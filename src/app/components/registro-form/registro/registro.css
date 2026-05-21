@@ -1,0 +1,80 @@
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.registro-form {
+  width: 350px;
+  padding: 2rem;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  color: white;
+}
+
+.registro-form h2 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: 28px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.2rem;
+}
+
+.input-group label {
+  margin-bottom: 0.5rem;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.input-modern {
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  outline: none;
+  font-size: 15px;
+  background: rgba(255, 255, 255, 0.18);
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.input-modern::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.input-modern:focus {
+  background: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 0 0 3px rgba(255,255,255,0.2);
+  transform: scale(1.02);
+}
+
+.btn-modern {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  background: white;
+  color: #5b21b6;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-modern:hover {
+  transform: translateY(-2px);
+  background: #f3f4f6;
+}
+
+.btn-modern:active {
+  transform: scale(0.98);
+}

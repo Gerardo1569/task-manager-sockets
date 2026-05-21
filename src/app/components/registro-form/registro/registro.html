@@ -1,0 +1,43 @@
+<body>
+    
+<form [formGroup]="registroForm" (ngSubmit)="submitRegistro()" class="registro-form">
+
+  <h2>Crear cuenta</h2>
+
+  <div class="input-group">
+    <label for="nombre">Nombre</label>
+    <input
+      type="text"
+      formControlName="nombre"
+      placeholder="Ingresa tu nombre"
+      class="input-modern"
+    />
+  </div>
+
+  <div class="input-group">
+    <label for="correo">Correo</label>
+    <input
+      type="email"
+      formControlName="correo"
+      placeholder="correo@email.com"
+      class="input-modern"
+    />
+  </div>
+
+  <div class="input-group">
+    <label for="password">Password</label>
+    <input
+      type="password"
+      formControlName="password"
+      placeholder="********"
+      class="input-modern"
+    />
+  </div>
+
+  <button type="submit" class="btn-modern">
+    Registrarse
+  </button>
+
+</form>
+
+</body>

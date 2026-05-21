@@ -1,11 +1,20 @@
 import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 import axios from 'axios';
 @Injectable({
   providedIn: 'root',
 })
 export class User {
 
-  private apiUrl = 'http://localhost:3000/users';
+  private apiUrl = 'http://localhost:3000';
+
+  constructor(private http: HttpClient) {}
+  obtenerPerfil(){
+    return this.http.get(`${this.apiUrl}/perfil`);
+  }
+
+
+  
 
   async getUsers(): Promise<any[]> {
     try {
