@@ -68,7 +68,7 @@ export class Login {
 
         this.auth.guardarToken(res.token);
 
-        this.router.navigate(['/perfil']);
+        this.router.navigate(['/user-form']);
 
       },
 

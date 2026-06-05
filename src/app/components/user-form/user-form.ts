@@ -3,12 +3,15 @@ import { CommonModule } from '@angular/common';
 import {Form, FormBuilder, FormGroup, Validators} from '@angular/forms';
 import { ReactiveFormsModule } from '@angular/forms';
 import { User } from '../../services/user';
+import {TaskService} from '../../services/task.service';
 import { SocketService } from '../../services/socket.service';
+import { TaskList } from "../task-list/task-list";
 @Component({
   selector: 'app-user-form',
-  imports: [ReactiveFormsModule, CommonModule],
+  standalone:true,
+  imports: [ReactiveFormsModule, CommonModule, TaskList],
   templateUrl: './user-form.html',
-  styleUrl: './user-form.css',
+  styleUrls: ['./user-form.css'],
 })
 export class UserForm {
   @Output() onSubmit= new EventEmitter<any>();
@@ -21,8 +24,9 @@ export class UserForm {
   ){
     this.UserForm=this.fb.group({
       nombre:['', [Validators.required, Validators.minLength(3)] ],
-      correo: ['', [Validators.required, Validators.minLength(3)]],
-      password:['']
+      descripcion: ['', [Validators.required, Validators.minLength(3)]],
+      fecha: ['', [Validators.required]],
+    
 
     });
   }
@@ -33,8 +37,8 @@ export class UserForm {
         const formValue=this.UserForm.value;
         const response=await this.userService.createUser({
           name: formValue.nombre,
-          email: formValue.correo,
-          password: formValue.password
+          descripcion: formValue.descripcion,
+          fecha: formValue.fecha
         });
         //socket
         this.socketService.emit('userCreated', response);
@@ -42,9 +46,7 @@ export class UserForm {
         this.UserForm.reset();
 
         console.log('usuario creado', response);
-        this.onSubmit.emit(response);
-        //resetear formulario
-        this.UserForm.reset();
+    
 
 
       }catch(error){

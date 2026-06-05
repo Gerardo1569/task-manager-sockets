@@ -6,7 +6,7 @@ import axios from 'axios';
 })
 export class User {
 
-  private apiUrl = 'http://localhost:3000';
+  private apiUrl = 'http://localhost:3000/tareas';
 
   constructor(private http: HttpClient) {}
   obtenerPerfil(){
@@ -19,7 +19,35 @@ export class User {
   async getUsers(): Promise<any[]> {
     try {
       const res = await axios.get(this.apiUrl);
-      return res.data;
+      const data = res.data;
+      console.log('Response data estructura:', data);
+      console.log('Response data tipo:', typeof data);
+      
+      if (Array.isArray(data)) {
+        return data;
+      }
+      
+      // Buscar arreglo en propiedades comunes
+      if (data && typeof data === 'object') {
+        const arrayProps = ['data', 'usuarios', 'users', 'tareas', 'items', 'results'];
+        for (const prop of arrayProps) {
+          if (Array.isArray(data[prop])) {
+            console.log(`Arreglo encontrado en data.${prop}`);
+            return data[prop];
+          }
+        }
+        
+        // Si no hay propiedades conocidas, buscar la primera propiedad que sea arreglo
+        for (const key in data) {
+          if (Array.isArray(data[key])) {
+            console.log(`Arreglo encontrado en data.${key}`);
+            return data[key];
+          }
+        }
+      }
+      
+      console.warn('getUsers no devolvió un arreglo:', data);
+      return [];
     } catch (error) {
       console.error('Error en getUsers', error);
       throw error;

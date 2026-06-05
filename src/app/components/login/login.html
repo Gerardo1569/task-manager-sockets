@@ -23,6 +23,14 @@
       placeholder="********"
       class="input-modern"
     />
+       @if (
+        loginForm.get('password')?.touched &&
+        loginForm.get('password')?.hasError('minlength')
+      ) {
+        <small class="error">
+          La contraseña debe tener al menos 6 caracteres
+        </small>
+      }
   </div>
 
   <button type="submit" class="btn-modern">

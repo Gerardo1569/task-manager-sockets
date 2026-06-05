@@ -78,3 +78,19 @@ body {
 .btn-modern:active {
   transform: scale(0.98);
 }
+
+
+.error {
+  color: #d3aaa9;
+  font-size: 14px;
+  margin-top: 4px;
+  display: block;
+}
+
+.input-modern.ng-invalid.ng-touched {
+  border: 1px solid #e53935;
+}
+
+.input-modern.ng-valid.ng-touched {
+  border: 1px solid #43a047;
+}

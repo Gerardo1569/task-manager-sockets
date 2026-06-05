@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { UserForm } from './components/user-form/user-form';
-import { UserList } from './components/user-list/user-list';
+import { TaskList } from './components/task-list/task-list';
 import { Perfil } from "./components/perfil/perfil";
 import { CommonModule } from '@angular/common';
 import { Home } from './components/home/home';

@@ -1,0 +1,74 @@
+/* Contenedor */
+div {
+    margin: 20px;
+    padding: 10px;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Tabla */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+
+    border-radius: 14px;
+    overflow: hidden;
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.08),
+        0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+/* Encabezado */
+thead {
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    color: white;
+}
+
+th {
+    padding: 16px;
+    text-align: left;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    font-size: 14px;
+    text-transform: uppercase;
+}
+
+/* Celdas */
+td {
+    padding: 14px 16px;
+    color: #374151;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+/* Filas alternadas */
+tbody tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+/* Hover */
+tbody tr {
+    transition: all 0.2s ease;
+}
+
+tbody tr:hover {
+    background-color: #eef2ff;
+    transform: scale(1.005);
+}
+
+/* Última fila */
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    table {
+        font-size: 14px;
+    }
+
+    th,
+    td {
+        padding: 10px;
+    }
+}

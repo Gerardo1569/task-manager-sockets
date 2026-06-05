@@ -13,6 +13,14 @@
       class="input-modern"
     />
   </div>
+       @if (
+      registroForm.get('nombre')?.touched &&
+      registroForm.get('nombre')?.hasError('required')
+    ) {
+      <small class="error">
+        El nombre es obligatorio
+      </small>
+    }
 
   <div class="input-group">
     <label for="correo">Correo</label>
@@ -22,6 +30,25 @@
       placeholder="correo@email.com"
       class="input-modern"
     />
+
+        @if (
+        registroForm.get('correo')?.touched &&
+        registroForm.get('correo')?.hasError('required')
+      ) {
+        <small class="error">
+          El correo es obligatorio
+        </small>
+      }
+      @if (
+        registroForm.get('correo')?.touched &&
+        registroForm.get('correo')?.hasError('email')
+      ) {
+        <small class="error">
+          Ingresa un correo válido
+        </small>
+      }
+
+
   </div>
 
   <div class="input-group">
@@ -32,6 +59,22 @@
       placeholder="********"
       class="input-modern"
     />
+        @if (
+        registroForm.get('password')?.touched &&
+        registroForm.get('password')?.hasError('required')
+      ) {
+        <small class="error">
+          La contraseña es obligatoria
+        </small>
+      }
+      @if (
+        registroForm.get('password')?.touched &&
+        registroForm.get('password')?.hasError('minlength')
+      ) {
+        <small class="error">
+          La contraseña debe tener al menos 6 caracteres
+        </small>
+      }
   </div>
 
   <button type="submit" class="btn-modern">

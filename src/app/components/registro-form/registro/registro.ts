@@ -50,6 +50,7 @@ export class Registro {
   submitRegistro() {
 
     if (this.registroForm.invalid) {
+      alert('Por favor, completa el formulario correctamente');
       return;
     }
 
@@ -67,10 +68,12 @@ export class Registro {
       next: (respuesta) => {
         console.log('Usuario guardado', respuesta);
         alert('Registro exitoso');
+        this.registroForm.reset();
       },
 
       error: (error) => {
         console.log('Error', error);
+        alert(error);
       }
 
     });

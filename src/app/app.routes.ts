@@ -3,6 +3,7 @@ import { Perfil } from './components/perfil/perfil';
 import { Home } from './components/home/home';
 import { Registro } from './components/registro-form/registro/registro';
 import { Login } from './components/login/login';
+import {UserForm} from './components/user-form/user-form';
 export const routes: Routes = [
     {
   path: 'perfil',
@@ -21,5 +22,9 @@ export const routes: Routes = [
 {
   path: 'login',
   component: Login
+},
+{
+  path: 'user-form',
+  component: UserForm
 }
 ];

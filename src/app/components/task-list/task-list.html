@@ -6,9 +6,9 @@
   <table *ngIf="!loading && users.length > 0" border="1">
     <thead>
       <tr>
-        <th>ID</th>
         <th>Nombre</th>
-        <th>Descripción</th>
+        <th>Descripcion</th>
+        <th>Fecha</th>
         <th>Acción</th>
         <th>Nuevo Nombre</th>
         <th>Nueva Desc.</th>
@@ -20,16 +20,16 @@
 
     <tbody>
       <tr *ngFor="let user of users">
-        <td>{{ user._id }}</td>
         <td>{{ user.name }}</td>
-        <td>{{ user.email }}</td>
+        <td>{{ user.descripcion }}</td>
+        <td>{{ user.fecha }}</td>
         <td><button (click)="deleteUser(user._id)" >Eliminar</button></td>
 
         <td>
   <input [(ngModel)]="user.name">
 </td>
 <td>
-  <input [(ngModel)]="user.email">
+  <input [(ngModel)]="user.descripcion">
 </td>
 <td>
   <button (click)="updateUser(user)">Actualizar</button>

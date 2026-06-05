@@ -19,21 +19,21 @@
   </div>
 
   <div>
-    <label for="correo">Descripción</label>
-    <input id="correo" type="text" formControlName="correo" />
+    <label for="descripcion">Descripción</label>
+    <input id="descripcion" type="text" formControlName="descripcion" />
 
     <!-- Validaciones -->
-    <div *ngIf="campoInvalido('correo')">
-      <small *ngIf="UserForm.get('correo')?.errors?.['required']">
-        La Descripción es obligatorio
+    <div *ngIf="campoInvalido('descripcion')">
+      <small *ngIf="UserForm.get('descripcion')?.errors?.['required']">
+        La descripción es obligatoria
       </small>
      
     </div>
   </div>
 
     <div>
-    <label for="password">Fecha</label>
-    <input id="password" type="date" formControlName="password" />
+    <label for="fecha">Fecha</label>
+    <input id="fecha" type="date" formControlName="fecha" />
 
     <!-- Validaciones -->
   
@@ -45,3 +45,5 @@
   <button type="submit"> Guardar </button>
 
 </form>
+
+<app-task-list></app-task-list>

@@ -6,13 +6,13 @@ import { CommonModule } from '@angular/common';
 import { SocketService } from '../../services/socket.service';
 import { ChangeDetectorRef } from '@angular/core';
 @Component({
-  selector: 'app-user-list',
+  selector: 'app-task-list',
   imports: [FormsModule, CommonModule],
   standalone:true,
-  templateUrl: './user-list.html',
-  styleUrl: './user-list.css',
+  templateUrl: './task-list.html',
+  styleUrls: ['./task-list.css'],
 })
-export class UserList  implements OnInit {
+export class TaskList implements OnInit {
   users: any[]=[];
   loading: boolean=false;
   error: string='';
@@ -62,6 +62,7 @@ export class UserList  implements OnInit {
       }
       finally{
         this.loading=false;
+        this.cdr.detectChanges();
       }
 
     }
